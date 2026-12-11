@@ -1415,6 +1415,9 @@ details.fd summary:hover{color:var(--fg)}
 .fscore span{font-size:19px;color:var(--fg-3);letter-spacing:0;font-weight:400}
 footer{padding:30px 0 70px;color:var(--fg-3);font-size:12.5px;line-height:1.7}
 footer b{color:var(--fg-2)}
+footer nav.fnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 20px}
+footer nav.fnav a{color:var(--fg-3);text-decoration:none;border-bottom:1px solid transparent}
+footer nav.fnav a:hover{color:var(--fg);border-bottom-color:var(--hot)}
 /* mobile — hook + form must land inside the first scroll.
    everything explanatory gets pushed under it. */
 @media (max-width:520px){
@@ -1547,6 +1550,7 @@ footer b{color:var(--fg-2)}
 .cchip:hover{border-color:var(--hot)}
 .cchip:active{transform:scale(.96);border-color:var(--hot)}
 .cchip em{font-style:normal;color:var(--fg-3);font-weight:500;margin-right:5px}
+.cchipnote{font-size:12px;color:var(--fg-3);padding:6px 1px}
 .copts .ccn{font-style:normal;color:var(--fg-3);font-size:.82em;margin-left:8px}
 body.askmode .cchip em{display:none}
 .pscap{margin:9px 0 0;font-size:12.5px;color:var(--fg-3);line-height:1.4;min-height:18px}
@@ -2034,6 +2038,12 @@ body.askmode .prog{display:none}
            되돌리려면 이 마크업만 복구하면 된다. -->
       <p class="pricenote"><span class="prn2">your number is
         <b id="lockscore">—</b> · the report is why.</span></p>
+      <!-- 2026-12-11: 09-07 에 뺐던 값을 되살렸다. 결제 화면에 값이 전혀
+           없다가 검로드에서 처음 $19 를 보는 구조였고, 퍼널 테스트에서
+           「가격이 맨 마지막에만 등장」으로 걸렸다. 검로드 상품 페이지와
+           같은 문구를 쓴다($39 는 첫 100부 뒤). -->
+      <p class="price"><b>$19</b><span>launch price</span><s>$39</s></p>
+      <p class="pricenote">goes to <b>$39</b> after the first 100.</p>
       <button class="go cta" id="buy">
         <span class="ctamain">unlock the full report</span>
         <span class="ctasub">instant &middot; yours to keep</span>
@@ -2102,9 +2112,12 @@ body.askmode .prog{display:none}
           data-netlify="true" netlify-honeypot="company">
       <input type="hidden" name="form-name" value="sajuhim-list">
       <p class="hidden"><label>company <input name="company"></label></p>
-      <div class="mttl">want the rest of this in your inbox?</div>
-      <p class="msub">one email with your two charts, so you don't lose them.
-        no list, no newsletter, and we still never see the birthdays.</p>
+      <!-- 2026-12-11: "one email with your two charts" 는 실제로 안 간다 —
+           submission-created.js 는 노션 원장에 한 줄 쌓을 뿐이고 발송이 없다.
+           받는 사람 없는 약속을 지우고, 실제로 하는 일만 남긴다. -->
+      <div class="mttl">want to hear when the next read lands?</div>
+      <p class="msub">one email when a new one goes up. no list, no newsletter,
+        and we still never see the birthdays.</p>
       <div class="mrow">
         <input type="email" id="mailin" name="email" required
                autocomplete="email" inputmode="email"
@@ -2126,7 +2139,7 @@ body.askmode .prog{display:none}
     <input name="buy"><input name="band"><input name="mobile">
   </form>
 
-  <!-- quick jumps — the four things people actually want next -->
+  <!-- quick jumps — the things people actually want next -->
   <!-- These used to be links off the page. Sending someone away before they've
        entered anything is the one thing this screen must not do, so the answer
        opens underneath instead. The full pages still exist for search. -->
@@ -2174,6 +2187,29 @@ body.askmode .prog{display:none}
         treats you.</p>
       <p class="jmore"><a href="/korean-birth-chart-red-flags/">the long version →</a></p>
     </details>
+    <!-- 2026-12-11: 아래 둘은 홈에서 한 번도 링크되지 않던 페이지다.
+         /gunghap-calculator/ 는 어디서도 링크가 없는 고아 페이지였다. -->
+    <details class="jump">
+      <summary><span class="je">🧬</span>
+        <span class="jt">which element is he, exactly?</span>
+        <span class="jd">one birthday, no birth time</span></summary>
+      <p>Ten day masters, five elements, two poles each. His birth date gives the
+        day pillar and the stem of that pillar is his <b>ilgan</b> — the letter
+        every other line of his chart is read against. The hour changes a
+        different pillar, so a missing birth time doesn't block you.</p>
+      <p class="jmore"><a href="/what-element-is-my-boyfriend/">the long version →</a></p>
+    </details>
+    <details class="jump">
+      <summary><span class="je">🧮</span>
+        <span class="jt">how is the number actually built?</span>
+        <span class="jd">five axes, no vibes</span></summary>
+      <p>Five comparisons between the two charts — day masters, day branches,
+        year branches, what each of you is short of, and how far each leans yin
+        or yang — each worth points, added up and scaled.</p>
+      <p>Two couples can land on the same score for opposite reasons. The number
+        summarises the working; it isn't the verdict.</p>
+      <p class="jmore"><a href="/gunghap-calculator/">the long version →</a></p>
+    </details>
   </div>
 
 
@@ -2185,6 +2221,24 @@ body.askmode .prog{display:none}
   <div id="paid" class="hidden"></div>
 
   <footer>
+    <!-- 2026-12-11: 점프 카드는 넷뿐이라 나머지 열 페이지가 홈에서 한 번도
+         링크되지 않았다. 크롤러도 사람도 여기서 전부 닿는다. -->
+    <nav class="fnav" aria-label="reads">
+      <a href="/what-element-is-my-boyfriend/">which element is he</a>
+      <a href="/what-element-am-i-missing/">what you're short on</a>
+      <a href="/gunghap-calculator/">the nine-second read</a>
+      <a href="/korean-saju-compatibility/">how gunghap works</a>
+      <a href="/saju-love-compatibility-2026/">2026 in love</a>
+      <a href="/korean-birth-chart-red-flags/">red flags</a>
+      <a href="/why-he-went-quiet/">why he went quiet</a>
+      <a href="/why-did-my-ex-text-me/">why he texted back</a>
+      <a href="/wood-day-master-man-in-love/">wood</a>
+      <a href="/fire-day-master-man-in-love/">fire</a>
+      <a href="/earth-day-master-man-in-love/">earth</a>
+      <a href="/metal-day-master-man-in-love/">metal</a>
+      <a href="/water-day-master-man-in-love/">water</a>
+      <a href="/dictionary/">the words</a>
+    </nav>
     <!-- The method note is proof, not pitch. It belongs where a sceptic can
          find it and nobody else has to scroll past it. -->
     <details class="fd"><summary>how this is calculated<span>show</span></summary>
@@ -2599,7 +2653,7 @@ const MONTHS=["January","February","March","April","May","June","July","August",
 /* Native dropdowns with 31 days, 86 years and 77 cities are a scroll marathon
    on a phone. One type-to-filter widget for all of them — the hidden input
    keeps the same value the rest of the code already expects. */
-function combo(qId,hidId,listId,items,emptyMsg,limit,nextId){
+function combo(qId,hidId,listId,items,emptyMsg,limit,nextId,pinFn){
   const q=$(qId), hid=$(hidId), list=$(listId);
   let cur=-1, shown=[];
   const close=()=>{ list.classList.remove("open"); q.setAttribute("aria-expanded","false"); cur=-1; };
@@ -2622,8 +2676,11 @@ function combo(qId,hidId,listId,items,emptyMsg,limit,nextId){
     /* 아무것도 안 쳤을 때는 자주 쓰는 다섯 개를 맨 위에 세운다. 148개를
        알파벳순으로 던지면 첫 화면이 Adelaide·Albuquerque라, 대부분의 사람은
        자기 도시가 여기 있는지조차 모른 채 스크롤부터 한다. */
-    const pinned = (!s && PINNED_CITIES.length && items===CITY_ITEMS)
-      ? PINNED_CITIES.map(nm=>items.find(o=>o.label===nm)).filter(Boolean) : [];
+    /* 칸마다 「먼저 보여줄 것」이 다르다 — 도시는 타깃 국가 다섯, 생년은 이
+       사이트를 쓰는 나이대. pinFn 이 없으면 예전처럼 아무것도 안 세운다. */
+    const pinned = (!s && items===CITY_ITEMS && PINNED_CITIES.length)
+      ? PINNED_CITIES.map(nm=>items.find(o=>o.label===nm)).filter(Boolean)
+      : (!s && pinFn ? pinFn(items) : []);
     const rest = items.filter(o=>!s || hit(o,s))
                       .filter(o=>!pinned.includes(o));
     shown = pinned.concat(rest).slice(0, limit||8);
@@ -2741,6 +2798,12 @@ const MONTH_ITEMS=MONTHS.map((m,i)=>({v:i+1,label:m,
   alt:[String(i+1),String(i+1).padStart(2,"0")]}));
 const DAY_ITEMS=Array.from({length:31},(_,i)=>({v:i+1,label:String(i+1)}));
 const YEAR_ITEMS=Array.from({length:NOW_Y-1939},(_,i)=>({v:NOW_Y-i,label:String(NOW_Y-i)}));
+/* 생년 칸은 지금 해부터 시작한다 — 1995년생은 31칸을 굴려야 자기 해에 닿았다
+   (2026-12-11 퍼널 테스트). 칸이 비어 있을 때만 이 사이트를 쓰는 나이대
+   (24~34세)가 실제로 태어난 해를 위에 세운다. 목록 순서만 바꾸는 것이라
+   값을 고르는 규칙(타이핑·확정)은 그대로다. */
+const YEAR_PIN_YEARS=[2002,2001,2000,1999,1998,1997,1996,1995,1994,1993,1992];
+const yearPin=items=>YEAR_PIN_YEARS.map(y=>items.find(o=>o.v===y)).filter(Boolean);
 
 /* 도시 목록에서 나라 이름으로도 찾게 한다. 라벨이 "Seoul, KR"이라
    "korea"를 쳐도 안 걸렸다 — 영어권 사용자는 도시명보다 나라를 먼저 친다. */
@@ -2770,7 +2833,7 @@ const CITY_ITEMS=CITIES.map((c,i)=>({v:i,label:c[0],
 for(const n of ["1","2"]){
   combo("m"+n+"q","m"+n,"m"+n+"list",MONTH_ITEMS,"pick a month",12,"dd"+n+"q");
   combo("dd"+n+"q","dd"+n,"dd"+n+"list",DAY_ITEMS,"1 to 31",31,"y"+n+"q");
-  combo("y"+n+"q","y"+n,"y"+n+"list",YEAR_ITEMS,"type the year",90,"t"+n);
+  combo("y"+n+"q","y"+n,"y"+n+"list",YEAR_ITEMS,"type the year",90,"t"+n,yearPin);
   combo("t"+n+"hq","t"+n+"h","t"+n+"hlist",HOUR_ITEMS,"pick an hour",24,"t"+n+"mq");
   combo("t"+n+"mq","t"+n+"m","t"+n+"mlist",MIN_ITEMS,"on the hour, or half past",2,"p"+n+"q");
   combo("p"+n+"q","p"+n,"p"+n+"list",CITY_ITEMS,
@@ -2869,7 +2932,26 @@ for(const n of ["1","2"]){
   for(const ev of ["input","blur"]) $("p"+n+"q").addEventListener(ev,()=>setTimeout(()=>cityChips(n),220));
   cityChips(n);
 }
-$("tohim").addEventListener("click",()=>cityChips("2"));
+/* 카드 2가 열릴 때 1번 도시를 그대로 넣는다. 「same as you」 칩은 라벨만
+   보여주고 값을 넣지 않아서, 네 칸을 다 채워도 saju him 이 "we need the city"
+   로 막혔다(2026-12-11 퍼널 테스트에서 실제 재현). 값은 보이는 칸에 서고,
+   다르면 그 칸을 눌러 바꾸면 된다 — 빈 칸보다 「대개 같은 도시」가 맞다.
+   /ask/ 는 그가 자기 도시를 넣는 화면이라 여기서 채우면 안 된다. */
+function prefillHisCity(){
+  if(ASK_MODE) return false;
+  if($("p2").value!==""||$("p2q").value.trim()!=="") return false;
+  const o=CITY_ITEMS.find(x=>String(x.v)===$("p1").value);
+  if(!o) return false;
+  $("p2").value=o.v; $("p2q").value=o.label;
+  $("p2q").dispatchEvent(new Event("change",{bubbles:true}));
+  return true;
+}
+$("tohim").addEventListener("click",()=>{
+  const same=prefillHisCity();
+  cityChips("2");
+  if(same) $("cch2").innerHTML=
+    `<span class="cchipnote">same as your city — tap the box if he's elsewhere</span>`;
+});
 
 let CH_HIM=null, CH_YOU=null;
 
@@ -2907,6 +2989,15 @@ function read(mId,dId,yId,tId,uId,pId,eId,who){
   err.textContent="";
   try{ return buildChart(y,mo,d,h,mi,tz,lon,known); }
   catch(ex){ err.textContent="couldn't read that combination."; return null; }
+}
+/* 에러는 성공 제출 때만 지워졌다 — 도시를 골라도 빨간 줄이 그대로 남아
+   「안 고쳐진 것」으로 읽혔다(2026-12-11 퍼널 테스트). 칸을 만지면 그 카드의
+   에러는 지운다. click 은 넣지 않는다: 제출 버튼의 click 이 버블링해 방금
+   띄운 에러를 지워 버린다. pointerup 은 click 보다 먼저라 안전하다. */
+for(const n of ["1","2"]){
+  const card=$("c"+n), err=$("e"+n); if(!card||!err) continue;
+  for(const ev of ["input","change","focusin","keyup","pointerup"])
+    card.addEventListener(ev,()=>{ if(err.textContent) err.textContent=""; });
 }
 const han=p=>STEM_HAN[p.s]+BR_HAN[p.b];
 
@@ -3403,8 +3494,9 @@ $("mailform")?.addEventListener("submit",async e=>{
       headers:{"Content-Type":"application/x-www-form-urlencoded"},
       body:new URLSearchParams({"form-name":"sajuhim-list",email:v,company:""}).toString()});
     $("mailform").innerHTML=
-      `<div class="mttl">got it — check your inbox 💌</div>
-       <p class="msub">nothing else gets sent to you. the birthdays stayed on your phone.</p>`;
+      `<div class="mttl">saved 💌</div>
+       <p class="msub">one email when the next read lands, and nothing else.
+        the birthdays stayed on your phone.</p>`;
   }catch(err){
     $("mailgo").disabled=false;
     note.textContent="that didn't send. you can screenshot this page instead.";
@@ -3416,6 +3508,18 @@ $("mailform")?.addEventListener("submit",async e=>{
    ⚠️ 검로드에서 permalink(주소 끝부분)를 바꾸면 이 줄도 같이 바꿔야 한다.
    바꾸고 여기를 안 고치면 버튼이 조용히 404로 간다 — 에러도 안 난다. */
 const GUMROAD_URL = "https://sajuhim.gumroad.com/l/readhim";
+
+/* 검로드로 나가기 전에 이 페이지가 받은 utm 을 그대로 붙인다. 지금은
+   referrer 가 sajuhim.netlify.app 뿐이라 핀터레스트·스레드·SEO 중 어디서
+   판매가 났는지 검로드에서 구분할 수 없다(2026-12-11 퍼널 테스트).
+   파라미터가 없으면 예전과 똑같은 주소로 간다. */
+const UTM_KEEP=["utm_source","utm_medium","utm_campaign","utm_content","utm_term"];
+function gumroadHref(){
+  const q=new URLSearchParams(location.search), keep=new URLSearchParams();
+  for(const k of UTM_KEEP){ const v=q.get(k); if(v) keep.set(k,v.slice(0,120)); }
+  const s=keep.toString();
+  return s ? GUMROAD_URL+(GUMROAD_URL.includes("?")?"&":"?")+s : GUMROAD_URL;
+}
 
 
 /* 무료 궁합 세 줄은 사주 용어가 아니라 사람 말로 나가야 한다.
@@ -4260,7 +4364,7 @@ function showPaid(){
       <p class="hint">the full read unlocks itself when you come back from checkout —
       the link is in your Gumroad receipt email, and in the “Read him” button on the
       thank-you page. open it once and this browser remembers.</p>
-      <button class="go" onclick="location.href='${GUMROAD_URL}'">get the full read &rarr;</button>
+      <button class="go buy">get the full read &rarr;</button>
       <p class="keeptab">already paid and stuck? official.ksaju@gmail.com</p></div>`;
     host.classList.remove("hidden");
     document.querySelectorAll(".w > .card, .w > .hero, .w > .seo, .w > .brand")
@@ -4345,12 +4449,45 @@ function showPaid(){
    #read gets the paywall instead of the goods. Determined people still get
    through; the point is that nobody falls in by accident. */
 const PAID_KEY="sajuhimPaid";
+/* 검로드가 돌려주는 판매 ID 는 영숫자 20자 안팎이다. 예전엔 파라미터가
+   「있기만」 하면 열어 줬기 때문에 주소 끝에 ?sale_id=1 만 붙이면 $19
+   리포트가 통째로 열렸다(2026-12-11 검증). 모양이 안 맞으면 결제가 아니다. */
+const SALE_ID_RE=/^[A-Za-z0-9_-]{8,64}$/;
+function saleIdParam(){
+  const q=new URLSearchParams(location.search);
+  for(const k of ["sale_id","purchase_id"]){
+    const v=(q.get(k)||"").trim();
+    if(SALE_ID_RE.test(v)) return v;
+  }
+  return "";
+}
+/* GUMROAD_ACCESS_TOKEN 이 넷리파이에 설정돼 있으면 서버가 검로드에 그 판매를
+   물어본다(netlify/functions/verify-sale.js). 토큰이 없으면 모양 검사까지만 —
+   서버가 없다고 돈 낸 사람을 잠그는 쪽으로 실패하면 안 된다. 위조로 판명되면
+   그때 다시 잠근다. */
+function verifySale(id){
+  fetch("/.netlify/functions/verify-sale?sale_id="+encodeURIComponent(id))
+    .then(r=>r.ok?r.json():null).catch(()=>null)
+    .then(j=>{
+      if(!j||j.ok!==false) return;
+      try{ localStorage.removeItem(PAID_KEY); }catch(_){}
+      /* 주소에서 판매 ID 를 지운다 — 안 지우면 showPaid 가 unlocked 를 다시
+         부르고, 또 위조로 통과하고, 검증과 재렌더가 끝없이 반복된다. */
+      try{ history.replaceState(null,"",location.pathname+"#read"); }catch(_){}
+      showPaid();
+    });
+}
 function unlocked(){
   const q=new URLSearchParams(location.search);
-  const fromGumroad = /(^|\.)gumroad\.com/i.test(
-      (()=>{ try{ return new URL(document.referrer).hostname; }catch{ return ""; } })())
-    || q.has("sale_id") || q.has("purchase_id") || q.has("product_permalink");
-  if(fromGumroad){ try{ localStorage.setItem(PAID_KEY, String(Date.now())); }catch{} return true; }
+  const ref=/(^|\.)gumroad\.com/i.test(
+      (()=>{ try{ return new URL(document.referrer).hostname; }catch{ return ""; } })());
+  const sid=saleIdParam();
+  const fromGumroad = ref || !!sid || q.get("product_permalink")==="readhim";
+  if(fromGumroad){
+    try{ localStorage.setItem(PAID_KEY, String(Date.now())); }catch{}
+    if(!ref && sid) verifySale(sid);
+    return true;
+  }
   try{ return !!localStorage.getItem(PAID_KEY); }catch{ return false; }
 }
 
@@ -4361,7 +4498,7 @@ document.addEventListener("click",e=>{
   saveInputs();
   if(!GUMROAD_URL){ b.textContent="⚠ paste GUMROAD_URL in the code"; return; }
   funBuy();                       // 검로드로 떠나기 전에 비콘부터
-  location.href = GUMROAD_URL;
+  location.href = gumroadHref();
 });
 
 /* ===== the compute screen =====
